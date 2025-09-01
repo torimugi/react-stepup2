@@ -1,5 +1,5 @@
 import './App.css'
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import { ChildArea } from './ChildArea';
 
 function App() {
@@ -14,6 +14,10 @@ function App() {
     setOpen(!open);
   };
 
+  const closeTextChange = useCallback(() => {
+    setOpen(false);
+  }, [setOpen]);
+
   return (
     <>
       <div className="flex flex-col gap-6">
@@ -27,12 +31,15 @@ function App() {
           </div>
         <div>
           <button 
-          onClick={openTextChange} 
+          onClick={openTextChange}
           className="border border-gray-300 rounded-md text-blue-500"
           >表示</button>
         </div>
         <div>
-          <ChildArea open={open}/>
+          <ChildArea 
+          open={open} 
+          onClickClose={closeTextChange}
+          />
         </div>
       </div>
     </>
