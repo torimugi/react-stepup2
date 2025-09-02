@@ -32,7 +32,7 @@ function App() {
         <div>
           <button 
           onClick={openTextChange}
-          className="border border-gray-300 rounded-md text-blue-500"
+          className="w-16 h-8 bg-blue-300 border border-gray-400 rounded-md"
           >表示</button>
         </div>
         <div>
