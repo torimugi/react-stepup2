@@ -1,49 +1,26 @@
 import './App.css'
-import { useState, useCallback } from 'react'
-import { ChildArea } from './ChildArea';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import Home from './Home';
+import Page1 from './Page1';
+import Page2 from './Page2';
 
 function App() {
-  const [text, setText] = useState("");
-  const [open, setOpen] = useState(false);
+return (
+    <div>
+        <BrowserRouter>
+        <Link to="/">Home</Link>
+        <br />
+        <Link to="/page1">Page1</Link>
+        <br />
+        <Link to="/page2">Page2</Link>
+        <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/page1" element={<Page1 />} />
+        <Route path="/page2" element={<Page2 />} />
+        </Routes>
+        </BrowserRouter>
+    </div>
+);
+};
 
-  const onTextChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setText(e.target.value);
-  };
-
-  const openTextChange = () => {
-    setOpen(!open);
-  };
-
-  const closeTextChange = useCallback(() => {
-    setOpen(false);
-  }, [setOpen]);
-
-  return (
-    <>
-      <div className="flex flex-col gap-6">
-        <div>
-          <input 
-          value={text} 
-          onChange={onTextChange} 
-          type="text" 
-          className="border border-gray-300 rounded-md"
-          />
-          </div>
-        <div>
-          <button 
-          onClick={openTextChange}
-          className="w-16 h-8 bg-blue-300 border border-gray-400 rounded-md"
-          >表示</button>
-        </div>
-        <div>
-          <ChildArea 
-          open={open} 
-          onClickClose={closeTextChange}
-          />
-        </div>
-      </div>
-    </>
-  )
-}
-
-export default App;
+export default App
